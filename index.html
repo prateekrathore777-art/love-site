@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to right,#ff758c,#ff7eb3);
+    font-family:Arial;
+}
+
+.card{
+    background:rgb(255, 255, 255);
+    padding:40px;
+    border-radius:20px;
+    width:330px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    z-index:2;
+}
+.
+
+h1{color:#ff2f6d;}
+p{font-size:18px;}
+
+button{
+    background:#ff2f6d;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh); opacity:1;}
+    100%{transform:translateY(110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey Apurva💕</h1>
+    
+    <p id="msg">
+        It’s been 93 days without you 💔  
+        but my heart still waits every day...
+    </p>
+    <button onclick="nextMessage()">Click Here ❤️</button>
+    
+</div>
+
+
+<audio id="bgMusic" loop >
+    <source src="../infinity.mp3/infinity.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let messages = [
+ "I miss you every moment 😔",
+ "Everything feels empty without you 💔",
+ "I’m sorry from my heart 🥺",
+ "My love is still only for you ❤️",
+ "Its  93 days without your text ⏳",
+ "Please talk to me once 🙏"
+];
+
+let i = 0;
+function nextMessage(){
+    document.getElementById("msg").innerText = messages[i];
+    i = (i + 1) % messages.length;
+} 
+
+/* 💖 Falling hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random()*3) + "s";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(createHeart,300);
+</script>
+<script>
+    document.body.addEventListener("click", function () {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+</script>
+
+</body>
+</html>
